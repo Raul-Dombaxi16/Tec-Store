@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explora o catálogo de tecnologia da TechStore.">
+
+    <title>Produtos | TechStore</title>
+
+    
+    <link rel="stylesheet" href="../assets/public/style/produtos.css">
+    <link rel="stylesheet" href="../assets/public/style/responividade.produto.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="../assets/public/script/produtos.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                TECHSTORE<span>.</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html">Início</a>
+                <a href="produtos.html" class="active">Produtos</a>
+                <a href="sobre.html">Sobre nós</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button class="search-toggle" aria-label="Pesquisar produtos">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <button class="cart-button" aria-label="Abrir carrinho">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- HERO DO CATÁLOGO -->
+        <!-- <section class="catalog-hero">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="section-label">TECHSTORE COLLECTION</span>
+
+                    <h1>
+                        Descobre tecnologia
+                        <span>sem limites.</span>
+                    </h1>
+
+                    <p>
+                        Encontra equipamentos que combinam inovação,
+                        desempenho e design para acompanhar o teu ritmo.
+                    </p>
+
+                    <a href="#catalogo" class="hero-button">
+                        Explorar produtos
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+ -->
+
+        <!-- CATÁLOGO -->
+        <section class="catalog-section container" id="catalogo">
+
+            <!-- PESQUISA -->
+            <div class="search-container">
+
+                <form class="search-form" role="search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="search-product"
+                        placeholder="O que estás à procura?"
+                        aria-label="Pesquisar produtos"
+                    >
+
+                    <!-- <button type="submit">
+                        Pesquisar
+                    </button> -->
+
+                </form>
+
+            </div>
+
+
+            <!-- TÍTULO DO CATÁLOGO -->
+            <div class="catalog-heading">
+
+                <div>
+                    <span class="section-label">O NOSSO CATÁLOGO</span>
+                    <h2>Explora os produtos</h2>
+                    <p>Encontra o equipamento ideal para ti.</p>
+                </div>
+
+                <span class="products-count">
+                    10 produtos
+                </span>
+
+            </div>
+
+
+            <!-- FILTROS -->
+            <div class="catalog-filters">
+
+                <div class="category-filters">
+
+                    <button class="filter-button active">
+                        Todos
+                    </button>
+
+                    <button class="filter-button">
+                        Computadores
+                    </button>
+
+                    <button class="filter-button">
+                        Smartphones
+                    </button>
+
+                    <button class="filter-button">
+                        Monitores
+                    </button>
+
+                    <button class="filter-button">
+                        Acessórios
+                    </button>
+
+                    <button class="filter-button">
+                        Tablets
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDENAÇÃO -->
+            <div class="catalog-toolbar">
+
+                <p>10 resultados encontrados</p>
+
+                <div class="sort-container">
+
+                    <label for="sort-products">
+                        Ordenar por:
+                    </label>
+
+                    <select id="sort-products">
+
+                        <option value="relevance">Relevância</option>
+                        <option value="price-asc">Menor preço</option>
+                        <option value="price-desc">Maior preço</option>
+                        <option value="rating">Melhor avaliação</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRELHA DE PRODUTOS -->
+            <div class="products-grid">
+
+
+                <!-- PRODUTO 1 -->
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="product-badge">-10%</span>
+
+                        <img
+                            src="img/macbook.jpg"
+                            alt="MacBook Air M2"
+                        >
+
+                    </div>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            APPLE · COMPUTADORES
+                        </span>
+
+                        <h3>MacBook Air M2</h3>
+
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+
+                        <div class="product-price">
+                            <span class="current-price">765.000 Kz</span>
+                            <del>850.000 Kz</del>
+                        </div>
+
+                        <div class="product-actions">
+
+                            <button class="add-cart-button" type="button">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUTO 2 -->
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="img/mx-master.jpg"
+                            alt="Logitech MX Master 3S"
+                        >
+
+                    </div>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            LOGITECH · ACESSÓRIOS
+                        </span>
+
+                        <h3>MX Master 3S</h3>
+
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <span>4.7</span>
+                        </div>
+
+                        <div class="product-price">
+                            <span class="current-price">95.000 Kz</span>
+                        </div>
+
+                        <div class="product-actions">
+
+                            <button class="add-cart-button" type="button" disabled>
+                                Esgotado
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUTO 3 -->
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="product-badge">-15%</span>
+
+                        <img
+                            src="img/odyssey-g5.jpg"
+                            alt="Samsung Odyssey G5"
+                        >
+
+                    </div>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            SAMSUNG · MONITORES
+                        </span>
+
+                        <h3>Odyssey G5</h3>
+
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <span>4.6</span>
+                        </div>
+
+                        <div class="product-price">
+                            <span class="current-price">272.000 Kz</span>
+                            <del>320.000 Kz</del>
+                        </div>
+
+                        <div class="product-actions">
+
+                            <button class="add-cart-button" type="button">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUTO 4 -->
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="product-badge">-5%</span>
+
+                        <img
+                            src="img/keychron-k2.jpg"
+                            alt="Keychron K2"
+                        >
+
+                    </div>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            KEYCHRON · ACESSÓRIOS
+                        </span>
+
+                        <h3>Keychron K2</h3>
+
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <span>4.9</span>
+                        </div>
+
+                        <div class="product-price">
+                            <span class="current-price">104.500 Kz</span>
+                            <del>110.000 Kz</del>
+                        </div>
+
+                        <div class="product-actions">
+
+                            <button class="add-cart-button" type="button">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    TECHSTORE<span>.</span>
+                </a>
+
+                <p>
+                    Tecnologia que acompanha o teu ritmo.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="index.html">Início</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="sobre.html">Sobre nós</a>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 TechStore. Todos os direitos reservados.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

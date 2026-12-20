@@ -1,0 +1,217 @@
+
+const produtos = [
+    // PRODUTOS MISTURADOS
+
+    { nome: "MacBook Air M2", preco: 850000, stock: 5, categoria: "Computadores", avaliacao: 4.8 },
+    { nome: "Logitech MX Master 3S", preco: 95000, stock: 6, categoria: "Acessórios", avaliacao: 4.9 },
+    { nome: "Samsung Odyssey G5", preco: 320000, stock: 8, categoria: "Monitores", avaliacao: 4.6 },
+    { nome: "iPhone 15", preco: 650000, stock: 12, categoria: "Smartphones", avaliacao: 4.8 },
+    { nome: "iPad Air", preco: 480000, stock: 6, categoria: "Tablets", avaliacao: 4.7 },
+
+    { nome: "Dell XPS 15", preco: 1200000, stock: 0, categoria: "Computadores", avaliacao: 4.5 },
+    { nome: "Razer DeathAdder V3", preco: 75000, stock: 8, categoria: "Acessórios", avaliacao: 4.7 },
+    { nome: "LG UltraGear 27", preco: 450000, stock: 1, categoria: "Monitores", avaliacao: 4.8 },
+    { nome: "Samsung Galaxy S24 Ultra", preco: 1150000, stock: 3, categoria: "Smartphones", avaliacao: 4.9 },
+    { nome: "Xiaomi Pad 6", preco: 350000, stock: 7, categoria: "Tablets", avaliacao: 4.5 },
+
+    { nome: "HP Pavilion 15", preco: 420000, stock: 7, categoria: "Computadores", avaliacao: 4.2 },
+    { nome: "Keychron K2", preco: 110000, stock: 3, categoria: "Acessórios", avaliacao: 4.9 },
+    { nome: "Dell UltraSharp 24", preco: 280000, stock: 0, categoria: "Monitores", avaliacao: 4.4 },
+    { nome: "Google Pixel 8 Pro", preco: 720000, stock: 2, categoria: "Smartphones", avaliacao: 4.7 },
+    { nome: "Samsung Galaxy Tab S9", preco: 620000, stock: 4, categoria: "Tablets", avaliacao: 4.8 },
+
+    { nome: "Lenovo ThinkPad E14", preco: 580000, stock: 4, categoria: "Computadores", avaliacao: 4.6 },
+    { nome: "Sony WH-1000XM5", preco: 210000, stock: 5, categoria: "Acessórios", avaliacao: 4.9 },
+    { nome: "ASUS TUF Gaming 27", preco: 390000, stock: 9, categoria: "Monitores", avaliacao: 4.7 },
+    { nome: "Xiaomi Redmi Note 13", preco: 180000, stock: 10, categoria: "Smartphones", avaliacao: 4.3 },
+    { nome: "Lenovo Tab P12", preco: 390000, stock: 5, categoria: "Tablets", avaliacao: 4.5 },
+
+    { nome: "ASUS VivoBook 15", preco: 390000, stock: 9, categoria: "Computadores", avaliacao: 4.3 },
+    { nome: "HyperX Cloud III", preco: 85000, stock: 15, categoria: "Acessórios", avaliacao: 4.8 },
+    { nome: "AOC Gaming 24G2", preco: 220000, stock: 7, categoria: "Monitores", avaliacao: 4.6 },
+    { nome: "OnePlus 12", preco: 780000, stock: 4, categoria: "Smartphones", avaliacao: 4.7 },
+    { nome: "Huawei MatePad 11", preco: 320000, stock: 3, categoria: "Tablets", avaliacao: 4.4 },
+
+    { nome: "Acer Aspire 5", preco: 350000, stock: 6, categoria: "Computadores", avaliacao: 4.1 },
+    { nome: "JBL Tune 760NC", preco: 65000, stock: 9, categoria: "Acessórios", avaliacao: 4.5 },
+    { nome: "MSI Optix G241", preco: 260000, stock: 4, categoria: "Monitores", avaliacao: 4.3 },
+    { nome: "OPPO Reno 11", preco: 390000, stock: 7, categoria: "Smartphones", avaliacao: 4.4 },
+    { nome: "Amazon Fire HD 10", preco: 150000, stock: 12, categoria: "Tablets", avaliacao: 4.2 },
+
+    { nome: "Lenovo IdeaPad 3", preco: 310000, stock: 12, categoria: "Computadores", avaliacao: 4.2 },
+    { nome: "Webcam Logitech C920", preco: 65000, stock: 4, categoria: "Acessórios", avaliacao: 4.6 },
+    { nome: "BenQ MOBIUZ EX2710", preco: 410000, stock: 2, categoria: "Monitores", avaliacao: 4.7 },
+    { nome: "Vivo X100 Pro", preco: 890000, stock: 3, categoria: "Smartphones", avaliacao: 4.8 },
+    { nome: "Honor Pad 9", preco: 280000, stock: 6, categoria: "Tablets", avaliacao: 4.5 },
+
+    { nome: "HP EliteBook 840", preco: 690000, stock: 2, categoria: "Computadores", avaliacao: 4.6 },
+    { nome: "Logitech Brio 4K", preco: 180000, stock: 2, categoria: "Acessórios", avaliacao: 4.8 },
+    { nome: "Samsung Smart Monitor M5", preco: 350000, stock: 5, categoria: "Monitores", avaliacao: 4.5 },
+    { nome: "Motorola Edge 40", preco: 380000, stock: 6, categoria: "Smartphones", avaliacao: 4.3 },
+    { nome: "OPPO Pad Air", preco: 240000, stock: 8, categoria: "Tablets", avaliacao: 4.3 },
+
+    { nome: "Dell Inspiron 15", preco: 450000, stock: 8, categoria: "Computadores", avaliacao: 4.4 },
+    { nome: "Anker USB-C Hub", preco: 55000, stock: 11, categoria: "Acessórios", avaliacao: 4.6 },
+    { nome: "LG UltraWide 29", preco: 390000, stock: 3, categoria: "Monitores", avaliacao: 4.7 },
+    { nome: "Huawei P60 Pro", preco: 750000, stock: 0, categoria: "Smartphones", avaliacao: 4.4 },
+    { nome: "Nokia T21", preco: 190000, stock: 0, categoria: "Tablets", avaliacao: 4.0 },
+
+    { nome: "ASUS ROG Strix G16", preco: 1350000, stock: 3, categoria: "Computadores", avaliacao: 4.9 },
+    { nome: "UGREEN USB-C Adapter", preco: 18000, stock: 20, categoria: "Acessórios", avaliacao: 4.4 },
+    { nome: "HP M24f Monitor", preco: 190000, stock: 12, categoria: "Monitores", avaliacao: 4.2 },
+    { nome: "Nothing Phone 2", preco: 680000, stock: 2, categoria: "Smartphones", avaliacao: 4.6 },
+    { nome: "Realme Pad 2", preco: 210000, stock: 9, categoria: "Tablets", avaliacao: 4.1 },
+
+    { nome: "MSI Katana 15", preco: 1100000, stock: 5, categoria: "Computadores", avaliacao: 4.5 },
+    { nome: "Samsung T7 SSD 1TB", preco: 125000, stock: 6, categoria: "Acessórios", avaliacao: 4.8 },
+    { nome: "Philips 242E1GAJ", preco: 210000, stock: 6, categoria: "Monitores", avaliacao: 4.3 },
+    { nome: "Realme 12 Pro+", preco: 360000, stock: 4, categoria: "Smartphones", avaliacao: 4.4 },
+    { nome: "TCL Tab 11", preco: 230000, stock: 4, categoria: "Tablets", avaliacao: 4.2 },
+
+    { nome: "Acer Nitro 5", preco: 950000, stock: 0, categoria: "Computadores", avaliacao: 4.5 },
+    { nome: "SanDisk Extreme 256GB", preco: 35000, stock: 13, categoria: "Acessórios", avaliacao: 4.7 },
+    { nome: "ViewSonic VX2458", preco: 230000, stock: 0, categoria: "Monitores", avaliacao: 4.1 },
+    { nome: "Google Pixel 8", preco: 490000, stock: 5, categoria: "Smartphones", avaliacao: 4.6 },
+    { nome: "Alcatel 3T 10", preco: 125000, stock: 7, categoria: "Tablets", avaliacao: 3.9 },
+
+    { nome: "Lenovo Legion 5", preco: 1250000, stock: 4, categoria: "Computadores", avaliacao: 4.8 },
+    { nome: "Baseus 65W Charger", preco: 32000, stock: 8, categoria: "Acessórios", avaliacao: 4.5 },
+    { nome: "Dell S2722DGM", preco: 480000, stock: 4, categoria: "Monitores", avaliacao: 4.8 },
+    { nome: "Samsung Galaxy S24", preco: 590000, stock: 2, categoria: "Smartphones", avaliacao: 4.5 },
+    { nome: "Lenovo Tab M10", preco: 175000, stock: 11, categoria: "Tablets", avaliacao: 4.1 },
+
+    { nome: "HP Victus 16", preco: 980000, stock: 6, categoria: "Computadores", avaliacao: 4.6 },
+    { nome: "Apple Magic Mouse", preco: 115000, stock: 3, categoria: "Acessórios", avaliacao: 4.7 },
+    { nome: "ASUS ProArt PA278QV", preco: 520000, stock: 2, categoria: "Monitores", avaliacao: 4.9 },
+    { nome: "Xiaomi 13T Pro", preco: 520000, stock: 6, categoria: "Smartphones", avaliacao: 4.6 },
+    { nome: "Samsung Galaxy Tab A9", preco: 180000, stock: 10, categoria: "Tablets", avaliacao: 4.4 },
+
+    { nome: "Microsoft Surface Laptop 5", preco: 1050000, stock: 2, categoria: "Computadores", avaliacao: 4.7 },
+    { nome: "Logitech MX Keys Mini", preco: 125000, stock: 5, categoria: "Acessórios", avaliacao: 4.8 },
+    { nome: "Acer Nitro VG240Y", preco: 205000, stock: 10, categoria: "Monitores", avaliacao: 4.4 },
+    { nome: "OnePlus Nord 3", preco: 350000, stock: 8, categoria: "Smartphones", avaliacao: 4.3 },
+    { nome: "Xiaomi Redmi Pad SE", preco: 165000, stock: 13, categoria: "Tablets", avaliacao: 4.2 },
+
+    { nome: "Samsung Galaxy Book3", preco: 890000, stock: 7, categoria: "Computadores", avaliacao: 4.5 },
+    { nome: "Logitech G502 Hero", preco: 65000, stock: 0, categoria: "Acessórios", avaliacao: 4.3 },
+    { nome: "Samsung Odyssey G7", preco: 620000, stock: 3, categoria: "Monitores", avaliacao: 4.9 },
+    { nome: "Samsung Galaxy S24", preco: 590000, stock: 2, categoria: "Smartphones", avaliacao: 4.5 },
+    { nome: "iPad Mini 6", preco: 420000, stock: 5, categoria: "Tablets", avaliacao: 4.6 },
+
+    { nome: "Dell Latitude 5440", preco: 760000, stock: 3, categoria: "Computadores", avaliacao: 4.5 },
+    { nome: "Kingston DataTraveler 128GB", preco: 15000, stock: 0, categoria: "Acessórios", avaliacao: 4.1 },
+    { nome: "Gigabyte M27Q", preco: 440000, stock: 5, categoria: "Monitores", avaliacao: 4.7 },
+    { nome: "Huawei Nova 12", preco: 320000, stock: 5, categoria: "Smartphones", avaliacao: 4.2 },
+    { nome: "Huawei MatePad SE", preco: 195000, stock: 6, categoria: "Tablets", avaliacao: 4.0 },
+
+    { nome: "ASUS ZenBook 14", preco: 920000, stock: 1, categoria: "Computadores", avaliacao: 4.6 },
+    { nome: "Redragon M711 Cobra", preco: 28000, stock: 15, categoria: "Acessórios", avaliacao: 4.4 },
+    { nome: "Lenovo ThinkVision T24i", preco: 275000, stock: 8, categoria: "Monitores", avaliacao: 4.3 },
+    { nome: "Motorola G84", preco: 220000, stock: 11, categoria: "Smartphones", avaliacao: 4.1 },
+    { nome: "Samsung Galaxy Tab S9 FE", preco: 450000, stock: 3, categoria: "Tablets", avaliacao: 4.5 },
+
+    { nome: "Huawei MateBook D15", preco: 480000, stock: 10, categoria: "Computadores", avaliacao: 4.3 },
+    { nome: "Logitech G Pro X Keyboard", preco: 145000, stock: 4, categoria: "Acessórios", avaliacao: 4.8 },
+    { nome: "Xiaomi Mi Desktop Monitor 27", preco: 240000, stock: 6, categoria: "Monitores", avaliacao: 4.4 },
+    { nome: "Vivo V30", preco: 410000, stock: 9, categoria: "Smartphones", avaliacao: 4.5 },
+    { nome: "iPad Pro M2", preco: 950000, stock: 2, categoria: "Tablets", avaliacao: 4.8 },
+
+    { nome: "Lenovo IdeaPad 3 Gen 8", preco: 330000, stock: 5, categoria: "Computadores", avaliacao: 4.0 },
+    { nome: "Cooler Master NotePal X3", preco: 45000, stock: 7, categoria: "Acessórios", avaliacao: 4.3 },
+    { nome: "AOC Agon Pro AG276QZD", preco: 780000, stock: 2, categoria: "Monitores", avaliacao: 4.9 },
+    { nome: "OPPO Find X7", preco: 850000, stock: 1, categoria: "Smartphones", avaliacao: 4.7 },
+    { nome: "Microsoft Surface Pro 9", preco: 1100000, stock: 1, categoria: "Tablets", avaliacao: 4.6 },
+
+    { nome: "HP ProBook 450 G10", preco: 620000, stock: 4, categoria: "Computadores", avaliacao: 4.4 },
+    { nome: "Anker Soundcore Q45", preco: 95000, stock: 5, categoria: "Acessórios", avaliacao: 4.6 },
+    { nome: "Xiaomi Mi Monitor 2K", preco: 310000, stock: 3, categoria: "Monitores", avaliacao: 4.5 },
+    { nome: "Huawei Nova 12 SE", preco: 270000, stock: 7, categoria: "Smartphones", avaliacao: 4.0 },
+    { nome: "Honor Pad X9", preco: 250000, stock: 6, categoria: "Tablets", avaliacao: 4.4 },
+
+    { nome: "ASUS ExpertBook B5", preco: 820000, stock: 2, categoria: "Computadores", avaliacao: 4.7 },
+    { nome: "JBL Quantum 400", preco: 105000, stock: 4, categoria: "Acessórios", avaliacao: 4.5 },
+    { nome: "MSI MAG 274QRF", preco: 490000, stock: 3, categoria: "Monitores", avaliacao: 4.6 },
+    { nome: "Motorola Edge 50 Pro", preco: 560000, stock: 5, categoria: "Smartphones", avaliacao: 4.5 },
+    { nome: "Lenovo Tab M11", preco: 220000, stock: 8, categoria: "Tablets", avaliacao: 4.3 },
+
+    { nome: "Acer Swift Go 14", preco: 720000, stock: 3, categoria: "Computadores", avaliacao: 4.6 },
+    { nome: "SteelSeries Rival 5", preco: 85000, stock: 6, categoria: "Acessórios", avaliacao: 4.7 },
+    { nome: "Philips Evnia 27M2N", preco: 430000, stock: 2, categoria: "Monitores", avaliacao: 4.5 },
+    { nome: "Realme GT 6", preco: 470000, stock: 4, categoria: "Smartphones", avaliacao: 4.6 },
+    { nome: "Xiaomi Redmi Pad Pro", preco: 290000, stock: 7, categoria: "Tablets", avaliacao: 4.5 }
+];
+
+let produtosNovos=produtos.map((produt,id) => {
+    const percentual=0.1;
+    const desconto=produt.preco - (produt.preco*percentual)
+    let estado= produt.stock  > 0
+            ? "Disponível"
+            : "Indisponível";
+            let stockTotal=produt.preco * produt.stock
+    return {
+        id:id+1,
+        nome: produt.nome,
+        preco: produt.preco,
+        stock: produt.stock,
+        categoria: produt.categoria,
+        EmStock:stockTotal ,
+        precoComDesconto:desconto,
+        Estado: estado,
+        img:`https://th.bing.com/th/id/OIP.KUS5hHqYo658eZCca_MItwHaGL?w=200&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3`,
+        aval:produt.avaliacao
+
+    }
+})
+
+ let container=document.querySelector(".products-grid");
+
+const produtosHTML = produtosNovos.map((produto) => {
+    return `
+        <article class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="product-badge">-10%</span>
+
+                        <img
+                            src="${produto.img}"
+                            alt="${produto.nome}"
+                        >
+
+                    </div>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            ${produto.categoria}
+                        </span>
+
+                        <h3>${produto.nome}</h3>
+
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <span>${produto.aval}</span>
+                        </div>
+
+                        <div class="product-price">
+                            <span class="current-price">${produto.precoComDesconto} Kz</span>
+                            <del>${produto.preco} Kz</del>
+                        </div>
+
+                        <div class="product-actions">
+
+                            <button class="add-cart-button" type="button">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+    `;
+});
+
+container.innerHTML = produtosHTML.join("");
+
