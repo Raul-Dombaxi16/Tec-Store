@@ -158,7 +158,7 @@ img {
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 1rem;
 }
 
 .header-actions button {
@@ -200,7 +200,36 @@ img {
     background: var(--black) !important;
     color: var(--white) !important;
 }
+.responsive-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    border: 1px solid var(--neutral-200);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
 
+.responsive-btn span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--black);
+    border-radius: 5px;
+    font-size: 0;
+    transition: 0.3s ease;
+}
+
+
+.responsive-btn:hover {
+    background: var(--neutral-200);
+}
 /* ==========================================
    CATALOG HERO
 ========================================== */
@@ -379,10 +408,8 @@ img {
 .search-form input {
     flex: 1;
     min-width: 0;
-
     border: none;
     outline: none;
-
     background: transparent;
     color: var(--black);
     font-size: 13px;
@@ -407,9 +434,6 @@ img {
     transition: var(--transition);
 }
 
-.search-form button:hover {
-    background: var(--red);
-}
 
 /* ==========================================
    CATEGORY FILTERS
@@ -632,22 +656,22 @@ img {
 .product-actions {
     margin-top: 18px;
 }
+.add-cart-button{display:none;}
 
-.add-cart-button {
+.add-cart-button.visible {
     width: 100%;
     padding: 13px 10px;
-
     border: none;
     border-radius: 50px;
-
     background: var(--black);
     color: var(--white);
-
     font-size: 12px;
     font-weight: 600;
-
     transition: var(--transition);
+    display: block;
+    
 }
+
 
 .add-cart-button:hover:not(:disabled) {
     background: var(--red);

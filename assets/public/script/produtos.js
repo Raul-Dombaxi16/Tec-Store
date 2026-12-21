@@ -148,6 +148,28 @@ let produtosNovos=produtos.map((produt,id) => {
             ? "Disponível"
             : "Indisponível";
             let stockTotal=produt.preco * produt.stock
+            let img = "";
+
+if (produt.categoria.toLowerCase() === "computadores") {
+    img = `../computers/OIP (${id + 1}).webp`;
+}
+
+if (produt.categoria.toLowerCase() === "acessórios") {
+    img = `../acessory/OIP (${id + 1}).webp`;
+}
+
+if (produt.categoria.toLowerCase() === "monitores") {
+    img = `../munitors/OIP (${id + 1}).webp`;
+}
+
+if (produt.categoria.toLowerCase() === "tablets") {
+    img = `../tablets/OIP (${id + 1}).webp`;
+}
+
+if (produt.categoria.toLowerCase() === "smartphones") {
+    img = `../smartphones/OIP (${id + 1}).webp`;
+}
+            
     return {
         id:id+1,
         nome: produt.nome,
@@ -157,7 +179,7 @@ let produtosNovos=produtos.map((produt,id) => {
         EmStock:stockTotal ,
         precoComDesconto:desconto,
         Estado: estado,
-        img:`https://th.bing.com/th/id/OIP.KUS5hHqYo658eZCca_MItwHaGL?w=200&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3`,
+        img:img,
         aval:produt.avaliacao
 
     }
@@ -166,6 +188,8 @@ let produtosNovos=produtos.map((produt,id) => {
  let container=document.querySelector(".products-grid");
 
 const produtosHTML = produtosNovos.map((produto) => {
+
+    
     return `
         <article class="product-card">
 
@@ -213,5 +237,35 @@ const produtosHTML = produtosNovos.map((produto) => {
     `;
 });
 
-container.innerHTML = produtosHTML.join("");
 
+
+container.innerHTML = produtosHTML.join("");
+let search=document.querySelector("#search-product");
+
+search.addEventListener("input",()=>{
+    
+})
+
+const products=document.querySelectorAll(".product-card");
+
+products.forEach((arg) => {
+    const btn = arg.querySelector(".product-actions button");
+
+    arg.addEventListener("mouseenter", () => {
+        btn.classList.add("visible");
+    });
+
+    arg.addEventListener("mouseleave", () => {
+        btn.classList.remove("visible");
+    });
+});
+
+const menuBtn = document.querySelector(".responsive-btn");
+const navMenu = document.querySelector(".nav-menu");
+
+menuBtn.addEventListener("click", () => {
+
+    menuBtn.classList.toggle("active");
+    navMenu.classList.toggle("open");
+
+});
