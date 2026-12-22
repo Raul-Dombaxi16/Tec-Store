@@ -156,23 +156,23 @@ let produtosNovos=produtos.map((produt,id) => {
             let img = "";
 
 if (produt.categoria.toLowerCase() === "computadores") {
-    img = `../assets/img/computers/OIP (${id + 1}).webp`;
+    img = `assets/img/computers/OIP (${id + 1}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "acessórios") {
-    img = `../assets/img/acessory/OIP (${id + 1}).webp`;
+    img = `assets/img/acessory/OIP (${id + 1}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "monitores") {
-    img = `../assets/img/munitors/OIP (${id + 1}).webp`;
+    img = `assets/img/munitors/OIP (${id + 1}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "tablets") {
-    img = `../assets/img/tablets/OIP (${id + 1}).webp`;
+    img = `assets/img/tablets/OIP (${id + 1}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "smartphones") {
-    img = `../assets/img/smartphones/OIP (${id + 1}).webp`;
+    img = `assets/img/smartphones/OIP (${id + 1}).webp`;
 }
             
     return {
