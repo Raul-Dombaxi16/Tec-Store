@@ -66,37 +66,6 @@
     <!-- MAIN -->
     <main>
 
-        <!-- HERO DO CATÁLOGO -->
-        <!-- <section class="catalog-hero">
-
-            <div class="container hero-content">
-
-                <div class="hero-text">
-
-                    <span class="section-label">TECHSTORE COLLECTION</span>
-
-                    <h1>
-                        Descobre tecnologia
-                        <span>sem limites.</span>
-                    </h1>
-
-                    <p>
-                        Encontra equipamentos que combinam inovação,
-                        desempenho e design para acompanhar o teu ritmo.
-                    </p>
-
-                    <a href="#catalogo" class="hero-button">
-                        Explorar produtos
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
- -->
-
         <!-- CATÁLOGO -->
         <section class="catalog-section container" id="catalogo">
 
@@ -133,7 +102,7 @@
                 </div>
 
                 <span class="products-count">
-                    10 produtos
+                    
                 </span>
 
             </div>
@@ -144,27 +113,27 @@
 
                 <div class="category-filters">
 
-                    <button class="filter-button active">
+                    <div class="filter-button active">
                         Todos
-                    </button>
+                    </div>
 
-                    <button class="filter-button">
+                    <button class="filter-button" data-category="Computadores">
                         Computadores
                     </button>
 
-                    <button class="filter-button">
+                    <button class="filter-button" data-category="Smartphones">
                         Smartphones
                     </button>
 
-                    <button class="filter-button">
+                    <button class="filter-button" data-category="Monitores">
                         Monitores
                     </button>
 
-                    <button class="filter-button">
+                    <button class="filter-button" data-category="Acessórios">
                         Acessórios
                     </button>
 
-                    <button class="filter-button">
+                    <button class="filter-button" data-category="Tablets">
                         Tablets
                     </button>
 
@@ -176,7 +145,7 @@
             <!-- ORDENAÇÃO -->
             <div class="catalog-toolbar">
 
-                <p>10 resultados encontrados</p>
+                <p><span id="mostrar-resultado">113</span> resultados encontrados</p>
 
                 <div class="sort-container">
 

@@ -1,4 +1,4 @@
-
+// COLECAO DE PRODUTOS A SER ULIZADOS
 const produtos = [
     // PRODUTOS MISTURADOS
 
@@ -140,6 +140,11 @@ const produtos = [
     { nome: "Realme GT 6", preco: 470000, stock: 4, categoria: "Smartphones", avaliacao: 4.6 },
     { nome: "Xiaomi Redmi Pad Pro", preco: 290000, stock: 7, categoria: "Tablets", avaliacao: 4.5 }
 ];
+// FIM LISTA DE PRODUTOS
+
+// =====================================
+// REUTILIZEI A LISTA DE PRODUTOS PARA CRIAR NOVO ARRAY DE PRODUTOS
+// ===========================================
 
 let produtosNovos=produtos.map((produt,id) => {
     const percentual=0.1;
@@ -151,23 +156,23 @@ let produtosNovos=produtos.map((produt,id) => {
             let img = "";
 
 if (produt.categoria.toLowerCase() === "computadores") {
-    img = `../computers/OIP (${id + 1}).webp`;
+    img = `../assets/img/computers/OIP (${id + 1}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "acessórios") {
-    img = `../acessory/OIP (${id + 1}).webp`;
+    img = `../assets/img/acessory/OIP (${id + 1}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "monitores") {
-    img = `../munitors/OIP (${id + 1}).webp`;
+    img = `../assets/img/munitors/OIP (${id + 1}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "tablets") {
-    img = `../tablets/OIP (${id + 1}).webp`;
+    img = `../assets/img/tablets/OIP (${id + 1}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "smartphones") {
-    img = `../smartphones/OIP (${id + 1}).webp`;
+    img = `../assets/img/smartphones/OIP (${id + 1}).webp`;
 }
             
     return {
@@ -185,8 +190,15 @@ if (produt.categoria.toLowerCase() === "smartphones") {
     }
 })
 
- let container=document.querySelector(".products-grid");
+// =========================================
+// FIM RECRIAÇÃO
+// ========================================
 
+
+// PEGUEI O CONTAINER DE PRODTUTOS NO HTML
+let container=document.querySelector(".products-grid");
+
+// INSERÇÃO DOS PRODUTOS FORMATADOS NO HTML
 const produtosHTML = produtosNovos.map((produto) => {
 
     
@@ -240,14 +252,13 @@ const produtosHTML = produtosNovos.map((produto) => {
 
 
 container.innerHTML = produtosHTML.join("");
-let search=document.querySelector("#search-product");
+// FIM RENDERIZAÇÃO
 
-search.addEventListener("input",()=>{
-    
-})
 
+// SELECIONEI EVENTO HOVER AOS CARDS PARA APARIÇÃO DOS BOTÕES
 const products=document.querySelectorAll(".product-card");
 
+// PERCORRI CADA ELEMENTO APLICANDO O EVENTO E AÇÃO
 products.forEach((arg) => {
     const btn = arg.querySelector(".product-actions button");
 
@@ -259,13 +270,171 @@ products.forEach((arg) => {
         btn.classList.remove("visible");
     });
 });
+// FIM EVENTO
 
+// SELECAO DO CABECALHO E BOTÃO RESPONSIVO
 const menuBtn = document.querySelector(".responsive-btn");
 const navMenu = document.querySelector(".nav-menu");
 
+// FUNCAO APLICADA PARA FAZER APARECER E DESAPARECER O MENU
 menuBtn.addEventListener("click", () => {
 
     menuBtn.classList.toggle("active");
     navMenu.classList.toggle("open");
 
 });
+// FIM ACAO
+
+// Selecionei o input para pesquisa de produtos
+let search=document.querySelector("#search-product");
+
+
+// Chequei os produtos usando filter, e mostrando na tela
+
+let totalProdutosList=document.querySelector("#mostrar-resultado");
+totalProdutosList.textContent=produtosNovos.length;
+
+search.addEventListener("input",()=>{
+    let res=search.value.toLowerCase().trim();
+   
+    let disp=produtosNovos.filter(b=>{
+        return b.nome.toLowerCase().trim().includes(res) || b.categoria.toLowerCase().trim().includes(res) ;
+    })
+
+    let fimProdutos=disp.map(b=>{
+        return `<article class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="product-badge">-10%</span>
+
+                        <img
+                            src="${b.img}"
+                            alt="${b.nome}"
+                        >
+
+                    </div>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            ${b.categoria}
+                        </span>
+
+                        <h3>${b.nome}</h3>
+
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <span>${b.aval}</span>
+                        </div>
+
+                        <div class="product-price">
+                            <span class="current-price">${b.precoComDesconto} Kz</span>
+                            <del>${b.preco} Kz</del>
+                        </div>
+
+                        <div class="product-actions">
+
+                            <button class="add-cart-button" type="button">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+    `
+
+    })
+
+    container.innerHTML=fimProdutos.join(" ")
+function ativarHover() {
+    document.querySelectorAll(".product-card").forEach((card) => {
+        const btn = card.querySelector(".product-actions button");
+
+        card.addEventListener("mouseenter", () => btn.classList.add("visible"));
+        card.addEventListener("mouseleave", () => btn.classList.remove("visible"));
+    });
+}
+
+ativarHover(); 
+
+    
+    totalProdutosList.innerHTML=`${disp.length} `    
+
+})
+
+let filtrosBtn=document.querySelectorAll("button[class=filter-button]");
+
+filtrosBtn.forEach(b=>{
+    b.addEventListener("click", () => {
+        let view=b.dataset.category.toLowerCase();
+        let result=produtosNovos.filter(b =>{
+            return b.nome.toLowerCase().trim().includes(view) || b.categoria.toLowerCase().trim().includes(view)
+        })
+
+        container.innerHTML=result.map(b=>{
+            return `<article class="product-card">
+
+                    <div class="product-image">
+
+                        <span class="product-badge">-10%</span>
+
+                        <img
+                            src="${b.img}"
+                            alt="${b.nome}"
+                        >
+
+                    </div>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            ${b.categoria}
+                        </span>
+
+                        <h3>${b.nome}</h3>
+
+                        <div class="product-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <span>${b.aval}</span>
+                        </div>
+
+                        <div class="product-price">
+                            <span class="current-price">${b.precoComDesconto} Kz</span>
+                            <del>${b.preco} Kz</del>
+                        </div>
+
+                        <div class="product-actions">
+
+                            <button class="add-cart-button" type="button">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+    `
+        }).join("")
+
+        function ativarHover() {
+    document.querySelectorAll(".product-card").forEach((card) => {
+        const btn = card.querySelector(".product-actions button");
+
+        card.addEventListener("mouseenter", () => btn.classList.add("visible"));
+        card.addEventListener("mouseleave", () => btn.classList.remove("visible"));
+    });
+}
+
+ativarHover(); 
+
+
+
+        
+    })
+})
