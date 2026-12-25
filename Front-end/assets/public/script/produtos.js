@@ -203,7 +203,7 @@ const produtosHTML = produtosNovos.map((produto) => {
 
     
     return `
-        <article class="product-card">
+        <article class="product-card" data-number=${produto.id}>
 
                     <div class="product-image">
 
@@ -236,7 +236,7 @@ const produtosHTML = produtosNovos.map((produto) => {
 
                         <div class="product-actions">
 
-                            <button class="add-cart-button" type="button">
+                            <button class="add-cart-button" type="button" data-numero=${produto.id}>
                                 Adicionar ao carrinho
                             </button>
 
@@ -287,7 +287,7 @@ menuBtn.addEventListener("click", () => {
 
 // Selecionei o input para pesquisa de produtos
 let search=document.querySelector("#search-product");
-
+ 
 
 // Chequei os produtos usando filter, e mostrando na tela
 
@@ -438,3 +438,65 @@ ativarHover();
         
     })
 })
+
+// Adicionar ao carrinho
+
+// let btns = document.querySelectorAll(".product-actions button");
+// let count = document.querySelector(".cart-count");
+
+// let soma = 0;
+// let cardList=document.querySelector(".carrinho");
+// let ativado=ative;
+
+// btns.forEach((b) => {
+//     b.addEventListener("click", () => {
+//         soma += 1;
+//         count.textContent = soma;
+
+
+//     });
+// }); 
+// Adicionar ao carrinho
+let btn = document.querySelectorAll(".product-card button");
+let produtCarrinho = [];
+
+btn.forEach((btn) => {
+    btn.addEventListener("click", () => {
+
+        let id = Number(btn.dataset.numero);
+        let produtos = produtosNovos;
+
+
+        // Procurar o produto pelo ID
+        let produtoSelecionado = produtos.find(p => p.id === id);
+        console.log(produtoSelecionado.preco)
+
+        // Adicionar ao carrinho
+        produtCarrinho.push(produtoSelecionado);
+
+        // Renderizar os produtos no carrinho
+        let listaProduts = document.querySelector(".lista-produtos");
+
+        listaProduts.innerHTML = produtCarrinho.map((b) => {
+            return `
+                <div class="produto-carrinho">
+                    <img src="${b.img}" alt="${b.nome}">
+
+                    <div class="produto-info">
+                        <h3>${b.nome}</h3>
+                        <p>${b.precoComDesconto} Kz</p>
+
+                        <div class="quantidade">
+                            <button>-</button>
+                            <span>1</span>
+                            <button>+</button>
+                        </div>
+                    </div>
+
+                    <button class="remover">Remover</button>
+                </div>
+            `;
+        }).join("");
+
+    });
+});
