@@ -438,45 +438,37 @@ ativarHover();
         
     })
 })
-
-// Adicionar ao carrinho
-
-// let btns = document.querySelectorAll(".product-actions button");
-// let count = document.querySelector(".cart-count");
-
-// let soma = 0;
-// let cardList=document.querySelector(".carrinho");
-// let ativado=ative;
-
-// btns.forEach((b) => {
-//     b.addEventListener("click", () => {
-//         soma += 1;
-//         count.textContent = soma;
-
-
-//     });
-// }); 
-// Adicionar ao carrinho
 let btn = document.querySelectorAll(".product-card button");
 let produtCarrinho = [];
 
+let valorCarrinho=document.querySelector("#total")
+function somar(valor) {
+    let result=0
+
+    for(let j=0;j<valor.length; j+=1){
+        result+=valor[j].precoComDesconto;
+    }
+    return result
+    
+}
+let view
 btn.forEach((btn) => {
     btn.addEventListener("click", () => {
-
+        
         let id = Number(btn.dataset.numero);
         let produtos = produtosNovos;
-
-
+        
         // Procurar o produto pelo ID
         let produtoSelecionado = produtos.find(p => p.id === id);
-        console.log(produtoSelecionado.preco)
-
         // Adicionar ao carrinho
         produtCarrinho.push(produtoSelecionado);
+        let view=somar(produtCarrinho)
+
+        valorCarrinho.innerHTML=`${view}`
 
         // Renderizar os produtos no carrinho
         let listaProduts = document.querySelector(".lista-produtos");
-
+        
         listaProduts.innerHTML = produtCarrinho.map((b) => {
             return `
                 <div class="produto-carrinho">
@@ -486,17 +478,23 @@ btn.forEach((btn) => {
                         <h3>${b.nome}</h3>
                         <p>${b.precoComDesconto} Kz</p>
 
-                        <div class="quantidade">
-                            <button>-</button>
-                            <span>1</span>
-                            <button>+</button>
-                        </div>
                     </div>
 
                     <button class="remover">Remover</button>
                 </div>
             `;
         }).join("");
+        
 
     });
+
+
 });
+
+
+
+const carrinhoCardContainer=document.querySelector(".carrinho");
+
+const btnCarrinhoIcone=document.querySelector(".cart-button");
+let visualizar=()=> carrinhoCardContainer.classList.toggle("ative");
+btnCarrinhoIcone.addEventListener("click",visualizar)
