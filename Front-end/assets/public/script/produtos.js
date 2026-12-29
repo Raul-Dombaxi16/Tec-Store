@@ -146,37 +146,47 @@ const produtos = [
 // REUTILIZEI A LISTA DE PRODUTOS PARA CRIAR NOVO ARRAY DE PRODUTOS
 // ===========================================
 
+    let categorias={
+        computadores:0,
+        monitores:0,
+        acessorios:0,
+        tablets:0,
+        smartPhones:0
+    }
 let produtosNovos=produtos.map((produt,id) => {
+   
     const percentual=0.1;
     const desconto=produt.preco - (produt.preco*percentual)
     let estado= produt.stock  > 0
             ? "Disponível"
             : "Indisponível";
-            let stockTotal=produt.preco * produt.stock
-            let img = "";
+    let stockTotal=produt.preco * produt.stock
+    let img = "";
+
+
 
 if (produt.categoria.toLowerCase() === "computadores") {
-    img = `assets/img/computers/OIP (${id + 1}).webp`;
+    img = `assets/img/computers/OIP (${categorias.computadores++}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "acessórios") {
-    img = `assets/img/acessory/OIP (${id + 1}).webp`;
+    img = `assets/img/acessory/OIP (${categorias.acessorios++}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "monitores") {
-    img = `assets/img/munitors/OIP (${id + 1}).webp`;
+    img = `assets/img/munitors/OIP (${categorias.monitores}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "tablets") {
-    img = `assets/img/tablets/OIP (${id + 1}).webp`;
+    img = `assets/img/tablets/OIP (${categorias.tablets}).webp`;
 }
 
 if (produt.categoria.toLowerCase() === "smartphones") {
-    img = `assets/img/smartphones/OIP (${id + 1}).webp`;
+    img = `assets/img/smartphones/OIP (${categorias.smartPhones}).webp`;
 }
             
     return {
-        id:id+1,
+        id:id,
         nome: produt.nome,
         preco: produt.preco,
         stock: produt.stock,
@@ -335,7 +345,7 @@ search.addEventListener("input",()=>{
 
                         <div class="product-actions">
 
-                            <button class="add-cart-button" type="button">
+                            <button class="add-cart-button" type="button" data-numero=${b.id}>
                                 Adicionar ao carrinho
                             </button>
 
@@ -409,7 +419,7 @@ filtrosBtn.forEach(b=>{
 
                         <div class="product-actions">
 
-                            <button class="add-cart-button" type="button">
+                            <button class="add-cart-button" type="button" data-numero=${b.id}>
                                 Adicionar ao carrinho
                             </button>
 
@@ -438,63 +448,150 @@ ativarHover();
         
     })
 })
-let btn = document.querySelectorAll(".product-card button");
+// ============================================
+// SISTEMA DO CARRINHO
+// ============================================
+
 let produtCarrinho = [];
 
-let valorCarrinho=document.querySelector("#total")
+let valorCarrinho = document.querySelector("#total");
+let listaProduts = document.querySelector(".lista-produtos");
+
+// Identificador único para cada entrada do carrinho
+let proximoIdCarrinho = 1;
+
+
+// ============================================
+// FUNÇÃO PARA CALCULAR O TOTAL
+// ============================================
+
 function somar(valor) {
-    let result=0
+    let result = 0;
 
-    for(let j=0;j<valor.length; j+=1){
-        result+=valor[j].precoComDesconto;
+    for (let j = 0; j < valor.length; j += 1) {
+        result += valor[j].precoComDesconto;
     }
-    return result
-    
+
+    return result;
 }
-let view
-btn.forEach((btn) => {
-    btn.addEventListener("click", () => {
-        
-        let id = Number(btn.dataset.numero);
-        let produtos = produtosNovos;
-        
-        // Procurar o produto pelo ID
-        let produtoSelecionado = produtos.find(p => p.id === id);
-        // Adicionar ao carrinho
-        produtCarrinho.push(produtoSelecionado);
-        let view=somar(produtCarrinho)
 
-        valorCarrinho.innerHTML=`${view}`
 
-        // Renderizar os produtos no carrinho
-        let listaProduts = document.querySelector(".lista-produtos");
-        
-        listaProduts.innerHTML = produtCarrinho.map((b) => {
-            return `
-                <div class="produto-carrinho">
-                    <img src="${b.img}" alt="${b.nome}">
+// ============================================
+// FUNÇÃO PARA MOSTRAR OS PRODUTOS NO CARRINHO
+// ============================================
 
-                    <div class="produto-info">
-                        <h3>${b.nome}</h3>
-                        <p>${b.precoComDesconto} Kz</p>
+function mostrarCarrinho() {
 
-                    </div>
+    listaProduts.innerHTML = produtCarrinho.map((b) => {
 
-                    <button class="remover">Remover</button>
+        return `
+            <div class="produto-carrinho">
+
+                <img src="${b.img}" alt="${b.nome}">
+
+                <div class="produto-info">
+                    <h3>${b.nome}</h3>
+                    <p>${b.precoComDesconto} Kz</p>
                 </div>
-            `;
-        }).join("");
-        
 
-    });
+                <button
+                    class="remover"
+                    data-id-carrinho="${b.idCarrinho}"
+                >
+                    Remover
+                </button>
 
+            </div>
+        `;
+
+    }).join("");
+
+    // Atualizar o valor total
+    valorCarrinho.textContent = somar(produtCarrinho);
+}
+
+
+// ============================================
+// ADICIONAR PRODUTOS AO CARRINHO
+// ============================================
+
+// Delegação de eventos no container dos produtos
+container.addEventListener("click", (e) => {
+
+    const botaoAdicionar = e.target.closest(".add-cart-button");
+
+    if (!botaoAdicionar) {
+        return;
+    }
+
+    let id = Number(botaoAdicionar.dataset.numero);
+
+    // Procurar o produto original
+    let produtoSelecionado = produtosNovos.find(p => p.id === id);
+
+    if (!produtoSelecionado) {
+        return;
+    }
+
+    // Criar um novo objeto para a entrada do carrinho
+    let entradaCarrinho = {
+        id: produtoSelecionado.id,
+        idCarrinho: proximoIdCarrinho,
+        nome: produtoSelecionado.nome,
+        preco: produtoSelecionado.preco,
+        precoComDesconto: produtoSelecionado.precoComDesconto,
+        stock: produtoSelecionado.stock,
+        categoria: produtoSelecionado.categoria,
+        Estado: produtoSelecionado.Estado,
+        img: produtoSelecionado.img,
+        aval: produtoSelecionado.aval
+
+    };
+
+    // Guardar a nova entrada
+    produtCarrinho.push(entradaCarrinho);
+
+    // Preparar o próximo identificador
+    proximoIdCarrinho++;
+
+    // Atualizar o carrinho
+    mostrarCarrinho();
 
 });
 
 
+// ============================================
+// CONTROLAR VISIBILIDADE DO CARRINHO
+// ============================================
 
-const carrinhoCardContainer=document.querySelector(".carrinho");
+const carrinhoCardContainer = document.querySelector(".carrinho");
+const btnCarrinhoIcone = document.querySelector(".cart-button");
 
-const btnCarrinhoIcone=document.querySelector(".cart-button");
-let visualizar=()=> carrinhoCardContainer.classList.toggle("ative");
-btnCarrinhoIcone.addEventListener("click",visualizar)
+let visualizar = () => carrinhoCardContainer.classList.toggle("ative");
+
+btnCarrinhoIcone.addEventListener("click", visualizar);
+
+
+// ============================================
+// REMOVER PRODUTOS DO CARRINHO
+// ============================================
+
+let contentor = document.querySelector(".carrinho");
+
+contentor.addEventListener("click", (e) => {
+
+    const botaoRemover = e.target.closest(".remover");
+
+    if (!botaoRemover) {
+        return;
+    }
+
+    let idCarrinho = Number(botaoRemover.dataset.idCarrinho);
+    // Remover apenas a entrada selecionada
+    produtCarrinho = produtCarrinho.filter(b => {
+        return b.idCarrinho !== idCarrinho;
+    });
+     // Atualizar HTML e total
+    mostrarCarrinho();
+
+});

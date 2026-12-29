@@ -772,9 +772,9 @@ select:focus-visible {
 .carrinho{display: none;}
 .carrinho.ative {
     display: block;
-    position: absolute;
-    top: 50px;
-    right: 20px;
+    position: fixed;
+    top: 20%;
+    right: 4%;
     width: 380px;
     max-width: calc(100% - 40px);
     background: #fff;
@@ -826,6 +826,10 @@ select:focus-visible {
     color: #1769e0;
     font-weight: bold;
 }
+.lista-produtos{
+    overflow-y: scroll;
+    height: 250px;
+}
 
 .quantidade {
     display: flex;
@@ -841,10 +845,22 @@ select:focus-visible {
 }
 
 .remover {
-    border: none;
-    background: none;
-    color: #dc3545;
+    border: 1px solid transparent;
+    background: #dc3545;
+    color: #fff;
     cursor: pointer;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.1s ease;
+    box-shadow: 0 3px 8px rgba(220, 53, 69, 0.18);
+}
+
+.remover:hover {
+    background: #bb2d3b;
+    box-shadow: 0 5px 12px rgba(220, 53, 69, 0.25);
+    transform: translateY(-2px);
 }
 
 .finalizar {
