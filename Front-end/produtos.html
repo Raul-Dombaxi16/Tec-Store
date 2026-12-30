@@ -396,10 +396,36 @@
 
 <div class="carrinho">
 
+    <form class="form-cliente">
+    <h3>Dados do cliente</h3>
+
+    <div class="campo">
+        <label for="nome-cliente">Nome completo</label>
+        <input
+            type="text"
+            id="nome-cliente"
+            name="nome"
+            placeholder="O teu nome"
+            required
+        >
+    </div>
+
+    <div class="campo">
+        <label for="telefone-cliente">Número de telefone</label>
+        <input
+            type="tel"
+            id="telefone-cliente"
+            name="telefone"
+            placeholder="Ex.: 923 000 000"
+            required
+        >
+    </div>
+</form>
+
     <div class="carrinho-header">
         <h2>O teu carrinho</h2>
         <span>
-            <span class="cart-count">0</span> 
+            <span class="carton-count">0</span> 
             produtos</span>
     </div>
 
@@ -409,6 +435,7 @@
     </div>
 
     <div class="carrinho-footer">
+        
         <h3 >Total: <span  id="total">0</span></h3>
         <button class="finalizar">Finalizar compra</button>
     </div>

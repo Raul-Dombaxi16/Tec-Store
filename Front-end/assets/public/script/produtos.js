@@ -479,7 +479,8 @@ function somar(valor) {
 // ============================================
 // FUNÇÃO PARA MOSTRAR OS PRODUTOS NO CARRINHO
 // ============================================
-
+let indicator=document.querySelector(".carton-count");
+let indicador=document.querySelector(".cart-count");
 function mostrarCarrinho() {
 
     listaProduts.innerHTML = produtCarrinho.map((b) => {
@@ -508,6 +509,11 @@ function mostrarCarrinho() {
 
     // Atualizar o valor total
     valorCarrinho.textContent = somar(produtCarrinho);
+    indicador.textContent=produtCarrinho.length
+    indicator.textContent=produtCarrinho.length
+
+
+    
 }
 
 
@@ -550,10 +556,8 @@ container.addEventListener("click", (e) => {
 
     // Guardar a nova entrada
     produtCarrinho.push(entradaCarrinho);
-
     // Preparar o próximo identificador
     proximoIdCarrinho++;
-
     // Atualizar o carrinho
     mostrarCarrinho();
 
@@ -573,25 +577,70 @@ btnCarrinhoIcone.addEventListener("click", visualizar);
 
 
 // ============================================
-// REMOVER PRODUTOS DO CARRINHO
+// MELHOREI FUNCIONALIDADE REMOVER PRODUTOS DO CARRINHO
 // ============================================
+
+
 
 let contentor = document.querySelector(".carrinho");
 
+
 contentor.addEventListener("click", (e) => {
 
+    // REMOVER PRODUTO
     const botaoRemover = e.target.closest(".remover");
 
-    if (!botaoRemover) {
+    if (botaoRemover) {
+        const idCarrinho = Number(botaoRemover.dataset.idCarrinho);
+
+        produtCarrinho = produtCarrinho.filter(produto => {
+            return produto.idCarrinho !== idCarrinho;
+        });
+
+        mostrarCarrinho();
         return;
     }
 
-    let idCarrinho = Number(botaoRemover.dataset.idCarrinho);
-    // Remover apenas a entrada selecionada
-    produtCarrinho = produtCarrinho.filter(b => {
-        return b.idCarrinho !== idCarrinho;
-    });
-     // Atualizar HTML e total
-    mostrarCarrinho();
+    // FINALIZAR COMPRA
+    const botaoFinalizar = e.target.closest(".finalizar");
+
+    if (botaoFinalizar) {
+
+        const formulario = document.querySelector(".form-cliente");
+
+        // Validar os campos obrigatórios
+        if (!formulario.checkValidity()) {
+            formulario.reportValidity();
+            return;
+        }
+
+        // Impedir encomendas sem produtos
+        if (produtCarrinho.length === 0) {
+            alert("O teu carrinho está vazio!");
+            return;
+        }
+
+        const dados = new FormData(formulario);
+
+        const nomeCliente = dados.get("nome");
+        const telefoneCliente = dados.get("telefone");
+
+        const produtosTexto = produtCarrinho.map((produto, index) => {
+            return `${index + 1}. ${produto.nome} - ${produto.precoComDesconto} Kz`;
+        }).join("\n");
+
+        const msg = `Olá TechStore! Sou ${nomeCliente}. O meu contacto: ${telefoneCliente}. Gostaria de encomendar:\n
+        ${produtosTexto}
+
+Total: ${valorCarrinho.textContent} Kz`;
+
+        const url = `https://wa.me/244942252523?text=${encodeURIComponent(msg)}`;
+
+        window.open(url, "_blank");
+    }
 
 });
+
+
+
+
