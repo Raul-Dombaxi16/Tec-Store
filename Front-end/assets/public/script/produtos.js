@@ -466,13 +466,12 @@ let proximoIdCarrinho = 1;
 // ============================================
 
 function somar(valor) {
-    let result = 0;
+    
+    let resultado=valor.reduce((ac,act)=>{
+        return ac+act.precoComDesconto
+    },0)
 
-    for (let j = 0; j < valor.length; j += 1) {
-        result += valor[j].precoComDesconto;
-    }
-
-    return result;
+    return resultado
 }
 
 
